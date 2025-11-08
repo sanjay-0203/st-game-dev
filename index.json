@@ -1,0 +1,63 @@
+{
+  "gameId": "asylum_color_prediction",
+  "version": "1.0.0",
+  "name": "Asylum Color Prediction",
+  "description": "Predict numbers, colors, or sizes for instant wins",
+  "type": "prediction",
+  "rtp": 96.5,
+  "modes": {
+    "BASE": {
+      "name": "Base Game",
+      "costMultiplier": 1.0,
+      "description": "Standard color prediction game"
+    }
+  },
+  "betLimits": {
+    "minBet": 100000,
+    "maxBet": 100000000,
+    "stepBet": 100000,
+    "defaultBet": 1000000
+  },
+  "currencies": [
+    "USD",
+    "EUR",
+    "GBP",
+    "JPY",
+    "CNY",
+    "BRL",
+    "INR",
+    "KRW",
+    "XGC",
+    "XSC"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "pt",
+    "ru",
+    "ja",
+    "ko",
+    "zh",
+    "ar",
+    "hi",
+    "id",
+    "tr",
+    "vi",
+    "pl",
+    "fi"
+  ],
+  "features": {
+    "autoPlay": true,
+    "turboMode": true,
+    "soundEffects": true,
+    "animations": true,
+    "mobileOptimized": true
+  },
+  "outcomes": {
+    "total": 10,
+    "distribution": "equal",
+    "probability_per_outcome": 0.1
+  }
+}

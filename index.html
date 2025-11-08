@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Asylum Gaming - Color Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Black+Ops+One&family=Audiowide&family=Bungee&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="asylum-logo">
+                <h1 class="logo-text glitch-effect" data-text="ASYLUM">ASYLUM</h1>
+                <p class="logo-subtitle">GAMING</p>
+            </div>
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Initializing Game...</p>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="landing-page hidden">
+        <!-- Parallax Background Layers -->
+        <div class="parallax-layer layer-1"></div>
+        <div class="parallax-layer layer-2"></div>
+        <div class="parallax-layer layer-3"></div>
+        
+        <!-- Animated Particles -->
+        <div class="particles-container">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <!-- Floating Shapes -->
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        
+        <div class="landing-content">
+            <div class="asylum-logo-large">
+                <h1 class="logo-text-large glitch-effect" data-text="ASYLUM">ASYLUM</h1>
+                <div class="neon-underline"></div>
+                <p class="logo-subtitle-large">GAMING</p>
+                <div class="logo-line"></div>
+                <p class="logo-tagline typewriter" id="tagline">Enter the Color Realm</p>
+            </div>
+            
+            <button id="play-now-btn" class="btn-play-now pulse-animation">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">PLAY NOW</span>
+                <span class="btn-shine"></span>
+            </button>
+            
+            <div class="landing-info">
+                <div class="info-card floating-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="card-icon">🎯</div>
+                    <h3>How to Play</h3>
+                    <p>Predict the number (0-9), color (Red/Green/Violet), or size (Big/Small)</p>
+                </div>
+                <div class="info-card floating-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="card-icon">💰</div>
+                    <h3>Win Big</h3>
+                    <p>Up to 9x on number bets, 4.5x on green, 2.3x on red/violet</p>
+                </div>
+                <div class="info-card floating-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="card-icon">⚡</div>
+                    <h3>Fast Rounds</h3>
+                    <p>Instant results, smooth animations, fair RTP of 96.5%</p>
+                </div>
+            </div>
+            
+            <div class="landing-features">
+                <div class="feature-badge">
+                    <span class="badge-icon">🔒</span>
+                    <span>Provably Fair</span>
+                </div>
+                <div class="feature-badge">
+                    <span class="badge-icon">⚡</span>
+                    <span>Instant Play</span>
+                </div>
+                <div class="feature-badge">
+                    <span class="badge-icon">🌐</span>
+                    <span>Multi-Currency</span>
+                </div>
+            </div>
+            
+            <div class="landing-footer">
+                <p class="footer-text">Powered by <span class="highlight">Stake Engine RGS</span> | Provably Fair Gaming</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Screen -->
+    <div id="game-screen" class="game-screen hidden">
+        <!-- Header (Sticky) -->
+        <div class="game-header sticky-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <span class="logo-text-small glitch-small" data-text="ASYLUM">ASYLUM</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="balance-display">
+                    <span class="balance-label">Balance:</span>
+                    <span id="balance-amount" class="balance-amount">$0.00</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="info-btn" class="icon-btn" title="Info">ℹ️</button>
+                <button id="sound-btn" class="icon-btn" title="Sound">🔊</button>
+                <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+            </div>
+        </div>
+
+        <!-- Game Area -->
+        <div class="game-area">
+            <!-- Result Display -->
+            <div class="result-container">
+                <div class="result-wheel" id="result-wheel">
+                    <div class="wheel-glow"></div>
+                    <div class="result-number" id="result-number">?</div>
+                    <div class="result-color-indicator" id="result-color"></div>
+                </div>
+                <div class="result-text hidden" id="result-text">
+                    <span id="result-message"></span>
+                </div>
+            </div>
+
+            <!-- Win Animation -->
+            <div class="win-animation hidden" id="win-animation">
+                <div class="win-amount" id="win-amount">+$0.00</div>
+                <div class="confetti" id="confetti"></div>
+            </div>
+
+            <!-- Betting Interface -->
+            <div class="betting-interface">
+                <!-- Bet Amount Selection -->
+                <div class="bet-amount-section slide-in-section">
+                    <label class="section-label">Bet Amount:</label>
+                    <div class="bet-amount-controls">
+                        <button class="bet-preset" data-amount="100000">$0.10</button>
+                        <button class="bet-preset" data-amount="1000000">$1.00</button>
+                        <button class="bet-preset selected" data-amount="10000000">$10.00</button>
+                        <button class="bet-custom" id="custom-bet-btn">⚙️</button>
+                        <input type="number" id="custom-bet-input" class="custom-bet-input hidden" 
+                               placeholder="Enter amount" step="0.10" min="0.10">
+                    </div>
+                    <div class="current-bet">
+                        Current Bet: <span id="current-bet-display">$10.00</span>
+                    </div>
+                </div>
+
+                <!-- Number Prediction -->
+                <div class="prediction-section slide-in-section">
+                    <label class="section-label">Predict a Number:</label>
+                    <div class="number-buttons">
+                        <button class="number-btn" data-number="0" data-color="green"><span>0</span></button>
+                        <button class="number-btn" data-number="1" data-color="red"><span>1</span></button>
+                        <button class="number-btn" data-number="2" data-color="violet"><span>2</span></button>
+                        <button class="number-btn" data-number="3" data-color="red"><span>3</span></button>
+                        <button class="number-btn" data-number="4" data-color="violet"><span>4</span></button>
+                        <button class="number-btn" data-number="5" data-color="green"><span>5</span></button>
+                        <button class="number-btn" data-number="6" data-color="violet"><span>6</span></button>
+                        <button class="number-btn" data-number="7" data-color="red"><span>7</span></button>
+                        <button class="number-btn" data-number="8" data-color="violet"><span>8</span></button>
+                        <button class="number-btn" data-number="9" data-color="red"><span>9</span></button>
+                    </div>
+                    <div class="payout-display">Payout: <span id="number-payout">9.0x</span></div>
+                </div>
+
+                <!-- Color Prediction -->
+                <div class="prediction-section slide-in-section">
+                    <label class="section-label">Predict a Color:</label>
+                    <div class="color-buttons">
+                        <button class="color-btn red-btn" data-color="red">
+                            <span class="color-icon">🔴</span>
+                            <span>RED</span>
+                            <span class="payout-label">2.3x</span>
+                        </button>
+                        <button class="color-btn green-btn" data-color="green">
+                            <span class="color-icon">🟢</span>
+                            <span>GREEN</span>
+                            <span class="payout-label">4.5x</span>
+                        </button>
+                        <button class="color-btn violet-btn" data-color="violet">
+                            <span class="color-icon">🟣</span>
+                            <span>VIOLET</span>
+                            <span class="payout-label">2.3x</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Size Prediction -->
+                <div class="prediction-section slide-in-section">
+                    <label class="section-label">Predict Size:</label>
+                    <div class="size-buttons">
+                        <button class="size-btn" data-size="small">
+                            <span>🔻 SMALL</span>
+                            <span class="size-range">(0-4)</span>
+                            <span class="payout-label">1.95x</span>
+                        </button>
+                        <button class="size-btn" data-size="big">
+                            <span>🔺 BIG</span>
+                            <span class="size-range">(5-9)</span>
+                            <span class="payout-label">1.95x</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Place Bet Button -->
+                <button id="place-bet-btn" class="btn-place-bet" disabled>
+                    <span class="btn-icon">🎰</span>
+                    SELECT A BET
+                </button>
+
+                <!-- Auto Bet Controls -->
+                <div class="auto-bet-section">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="auto-bet-toggle">
+                        <span>Auto Bet</span>
+                    </label>
+                    <div class="auto-bet-controls hidden" id="auto-bet-controls">
+                        <label>Rounds:
+                            <input type="number" id="auto-bet-rounds" min="1" max="100" value="10">
+                        </label>
+                        <button id="start-auto-bet" class="btn-auto-start">Start Auto</button>
+                        <button id="stop-auto-bet" class="btn-auto-stop hidden">Stop</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Stats -->
+        <div class="game-stats">
+            <div class="stat-item">
+                <span class="stat-label">Last 10 Results:</span>
+                <div id="history-display" class="history-display">
+                    <!-- Will be populated with results -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="info-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close" id="close-info-modal">&times;</span>
+            <h2>How to Play</h2>
+            <div class="info-content">
+                <h3>🎯 Game Rules</h3>
+                <p>Predict the winning number (0-9), its color, or its size category.</p>
+                
+                <h3>🎨 Color System</h3>
+                <ul>
+                    <li><strong>Red:</strong> 1, 3, 7, 9 (40% chance) → 2.3x payout</li>
+                    <li><strong>Green:</strong> 0, 5 (20% chance) → 4.5x payout</li>
+                    <li><strong>Violet:</strong> 2, 4, 6, 8 (40% chance) → 2.3x payout</li>
+                </ul>
+                
+                <h3>📏 Size Categories</h3>
+                <ul>
+                    <li><strong>Small:</strong> 0-4 (50% chance) → 1.95x payout</li>
+                    <li><strong>Big:</strong> 5-9 (50% chance) → 1.95x payout</li>
+                </ul>
+                
+                <h3>💰 Bet Types</h3>
+                <ul>
+                    <li><strong>Number:</strong> Predict exact number → 9x payout</li>
+                    <li><strong>Color:</strong> Predict color → 2.3x-4.5x payout</li>
+                    <li><strong>Size:</strong> Predict size → 1.95x payout</li>
+                </ul>
+                
+                <h3>📊 RTP: 96.5%</h3>
+                <p>Fair and transparent gaming with provably fair results.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal hidden">
+        <div class="modal-content error-content">
+            <span class="modal-close" id="close-error-modal">&times;</span>
+            <h2>⚠️ Error</h2>
+            <p id="error-message"></p>
+            <button class="btn-ok" id="error-ok-btn">OK</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/rgs-client.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/effects.js"></script>
+</body>
+</html>
